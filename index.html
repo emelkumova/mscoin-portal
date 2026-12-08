@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MScoin Portal</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ================= ВХОД ================= -->
+  <div id="login-window" class="window window-sm" style="display:block;">
+    <div class="header">
+      <div class="logo">
+        <img src="логотип.png" alt="MScoin" class="logo-img"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="logo-brand" style="display:none;">
+          <div class="logo-mark">MS</div>
+          <div class="logo-wordmark">MS<em>coin</em></div>
+        </div>
+      </div>
+    </div>
+    <div class="content">
+      <h3 class="screen-title">Вход</h3>
+      <input type="tel" id="login-phone" class="input-field" placeholder="Номер телефона (9хх-ххх-хх-хх)">
+      <input type="password" id="login-password" class="input-field" placeholder="Пароль">
+      <button class="button" onclick="auth.login()">Войти</button>
+      <div id="login-error" class="error-message"></div>
+      <p class="link-line">Нет аккаунта? <a href="#" onclick="router.show('register-window'); return false;">Зарегистрироваться</a></p>
+      <div class="footer-reset"><a href="#" onclick="app.resetDemo(); return false;">Сбросить демо-данные</a></div>
+    </div>
+  </div>
+
+  <!-- ================= РЕГИСТРАЦИЯ ================= -->
+  <div id="register-window" class="window window-sm">
+    <div class="header">
+      <a href="#" class="back-button" onclick="router.show('login-window'); return false;">&#8249;</a>
+      <div class="logo">
+        <img src="логотип.png" alt="MScoin" class="logo-img"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="logo-brand" style="display:none;">
+          <div class="logo-mark">MS</div>
+          <div class="logo-wordmark">MS<em>coin</em></div>
+        </div>
+      </div>
+    </div>
+    <div class="content">
+      <h3 class="screen-title">Регистрация</h3>
+      <input type="text" id="reg-name" class="input-field" placeholder="ФИО">
+      <input type="tel" id="reg-phone" class="input-field" placeholder="Номер телефона">
+      <input type="password" id="reg-password" class="input-field" placeholder="Пароль">
+      <input type="password" id="reg-password2" class="input-field" placeholder="Повторите пароль">
+      <button class="button" onclick="auth.register()">Зарегистрироваться</button>
+      <div id="reg-error" class="error-message"></div>
+      <p class="link-line">Уже есть аккаунт? <a href="#" onclick="router.show('login-window'); return false;">Войти</a></p>
+    </div>
+  </div>
+
+  <!-- ================= СОТРУДНИК ================= -->
+  <div id="employee-window" class="window window-lg">
+    <div class="header">
+      <div class="logo">
+        <img src="логотип.png" alt="MScoin" class="logo-img"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="logo-brand" style="display:none;">
+          <div class="logo-mark">MS</div>
+          <div class="logo-wordmark">MS<em>coin</em></div>
+        </div>
+      </div>
+      <button class="logout-btn" onclick="auth.logout()">Выйти</button>
+    </div>
+    <div class="content">
+      <div class="emp-welcome">
+        <span class="welcome-label">Личный кабинет</span>
+        <h2 class="welcome-name">Здравствуйте, <span id="emp-name">сотрудник</span></h2>
+      </div>
+      <div class="emp-dashboard">
+               <div class="balance-card">
+          <div class="balance-header">Ваш баланс</div>
+          <div class="balance-body">
+            <div class="balance-amount">
+              <span id="emp-balance-num">0</span>
+              <span class="balance-unit">MS_Coin</span>
+            </div>
+            <div class="balance-delta" id="emp-delta"></div>
+          </div>
+        </div>
+        <div class="actions-card">
+          <div class="actions-label">Действия</div>
+          <button class="button" onclick="router.show('request-window'); ui.prepareRequestForm();">
+            <span class="btn-icon">+</span> Создать заявку на списание
+          </button>
+          <button class="button btn-outline" onclick="router.show('instruction-window');">
+            Инструкция по списанию
+          </button>
+        </div>
+      </div>
+      <div class="emp-tabs">
+        <button class="emp-tab active" data-tab="history" onclick="ui.setEmployeeTab('history')">
+          История операций
+        </button>
+        <button class="emp-tab" data-tab="requests" onclick="ui.setEmployeeTab('requests')">
+          Мои заявки <span class="tab-badge" id="req-badge" style="display:none;"></span>
+        </button>
+        <button class="emp-tab" data-tab="notifications" onclick="ui.setEmployeeTab('notifications')">
+          Уведомления <span class="tab-badge red" id="notif-badge" style="display:none;"></span>
+        </button>
+      </div>
+      <div id="emp-tab-panel" class="tab-panel"></div>
+    </div>
+  </div>
+
+  <!-- ================= НОВАЯ ЗАЯВКА ================= -->
+  <div id="request-window" class="window window-sm">
+    <div class="header">
+      <a href="#" class="back-button" onclick="router.show('employee-window'); ui.renderEmployee(); return false;">&#8249;</a>
+      <div class="logo">
+        <img src="логотип.png" alt="MScoin" class="logo-img"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="logo-brand" style="display:none;">
+          <div class="logo-mark">MS</div>
+          <div class="logo-wordmark">MS<em>coin</em></div>
+        </div>
+      </div>
+    </div>
+    <div class="content">
+      <h3 class="screen-title">Новая заявка</h3>
+      <label class="field-label">Сумма коинов</label>
+      <input type="number" id="req-amount" class="input-field" min="1">
+      <div id="req-amount-err" class="error-message field-error"></div>
+
+      <label class="field-label">Торговая точка</label>
+      <select id="req-tt" class="input-field" disabled></select>
+
+      <label class="field-label">Номер чека</label>
+      <input type="text" id="req-receipt" class="input-field" placeholder="Например, ЧК-12345">
+      <div id="req-receipt-err" class="error-message field-error"></div>
+
+      <label class="field-label">Комментарий</label>
+      <textarea id="req-comment" class="input-field" rows="3"></textarea>
+
+      <label class="field-label">Фото чека</label>
+      <input type="file" id="req-photo" class="input-field" accept="image/*" onchange="ui.onPhotoSelected(event)">
+      <div id="req-photo-err" class="error-message field-error"></div>
+      <div id="req-preview"></div>
+
+      <button class="button" onclick="ui.submitRequest()">Отправить заявку</button>
+      <div id="req-error" class="error-message"></div>
+    </div>
+  </div>
+
+  <!-- ================= МЕНЕДЖЕР ================= -->
+  <div id="manager-window" class="window window-lg">
+    <div class="header">
+      <div class="logo">
+        <img src="логотип.png" alt="MScoin" class="logo-img"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="logo-brand" style="display:none;">
+          <div class="logo-mark">MS</div>
+          <div class="logo-wordmark">MS<em>coin</em></div>
+        </div>
+      </div>
+      <button class="logout-btn" onclick="auth.logout()">Выйти</button>
+    </div>
+    <div class="content">
+      <h2 class="welcome-name">Панель менеджера — <span id="mgr-tt">—</span></h2>
+      <div class="stats-row" id="mgr-stats"></div>
+      <div class="tabs">
+        <button class="tab active" data-status="pending" onclick="ui.setManagerTab('pending')">На проверке</button>
+        <button class="tab" data-status="approved" onclick="ui.setManagerTab('approved')">Одобренные</button>
+        <button class="tab" data-status="rejected" onclick="ui.setManagerTab('rejected')">Отклонённые</button>
+      </div>
+      <div id="mgr-requests"></div>
+    </div>
+  </div>
+
+  <!-- ================= АДМИНИСТРАТОР ================= -->
+  <div id="admin-window" class="window window-lg">
+    <div class="header">
+      <div class="logo">
+        <img src="логотип.png" alt="MScoin" class="logo-img"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="logo-brand" style="display:none;">
+          <div class="logo-mark">MS</div>
+          <div class="logo-wordmark">MS<em>coin</em></div>
+        </div>
+      </div>
+      <button class="logout-btn" onclick="auth.logout()">Выйти</button>
+    </div>
+    <div class="content">
+      <div class="admin-layout">
+        <div class="admin-sidebar">
+          <button class="side-btn active" data-section="users" onclick="ui.setAdminTab('users')">Пользователи</button>
+          <button class="side-btn" data-section="requests" onclick="ui.setAdminTab('requests')">Заявки</button>
+          <button class="side-btn" data-section="tts" onclick="ui.setAdminTab('tts')">Торговые точки</button>
+          <button class="side-btn" data-section="reports" onclick="ui.setAdminTab('reports')">Отчёты</button>
+        </div>
+        <div class="admin-main" id="admin-main"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ИНСТРУКЦИЯ ================= -->
+  <div id="instruction-window" class="window window-xl">
+    <div class="header">
+      <a href="#" class="back-button" onclick="router.show('employee-window'); ui.renderEmployee(); return false;">&#8249;</a>
+      <div class="logo">
+        <img src="логотип.png" alt="MScoin" class="logo-img"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="logo-brand" style="display:none;">
+          <div class="logo-mark">MS</div>
+          <div class="logo-wordmark">MS<em>coin</em></div>
+        </div>
+      </div>
+    </div>
+    <div class="content">
+      <div class="instr-hero">
+        <div class="instr-hero-badge">Инструкция</div>
+        <h2 class="instr-hero-title">Спасибо за твою работу!</h2>
+        <p class="instr-hero-text">
+          Ты очень хорошо потрудился, и твой бонус уже ждёт тебя.
+          Списывать MS_Coin можно как целиком, так и частями — или копить
+          на более дорогую покупку.
+        </p>
+      </div>
+      <div class="instr-steps">
+        <div class="instr-step"><div class="instr-step-num">1</div><div class="instr-step-body"><div class="instr-step-title">Проверь баланс</div><div class="instr-step-text">В личном кабинете должно быть достаточно MS_Coin для покупки.</div></div></div>
+        <div class="instr-step"><div class="instr-step-num">2</div><div class="instr-step-body"><div class="instr-step-title">Отложи чек</div><div class="instr-step-text">Создай на кассе чек с нужным товаром и оставь его в отложке. Запомни номер чека.</div></div></div>
+        <div class="instr-step"><div class="instr-step-num">3</div><div class="instr-step-body"><div class="instr-step-title">Создай заявку</div><div class="instr-step-text">В кабинете нажми «Создать заявку» и укажи сумму, номер чека, комментарий и приложи фото чека.</div></div></div>
+        <div class="instr-step"><div class="instr-step-num">4</div><div class="instr-step-body"><div class="instr-step-title">Дождись проверки</div><div class="instr-step-text">Заявка получит статус «На проверке». Руководитель или администратор рассмотрит её.</div></div></div>
+        <div class="instr-step"><div class="instr-step-num">5</div><div class="instr-step-body"><div class="instr-step-title">Заявка одобрена</div><div class="instr-step-text">Сумма спишется автоматически. Забери чек из отложки, проведи его и доплати разницу при необходимости.</div></div></div>
+        <div class="instr-step"><div class="instr-step-num">6</div><div class="instr-step-body"><div class="instr-step-title">Заявка отклонена</div><div class="instr-step-text">Посмотри причину в уведомлении, устрани её (например, сделай чёткое фото) и создай новую.</div></div></div>
+      </div>
+      <div class="instr-note"><div class="instr-note-title">Куда можно списывать</div><div class="instr-note-text">На любой товар или услугу в твоём магазине.</div></div>
+      <div class="instr-warning"><div class="instr-warning-icon">!</div><div class="instr-warning-text"><b>Важно.</b> При выявлении махинаций (подделка чеков, фиктивные заявки, сговор) сумма потерь будет взыскана с виновных вплоть до увольнения.</div></div>
+      <div class="instr-footer"><button class="button btn-outline" onclick="router.show('employee-window'); ui.renderEmployee();">Вернуться в кабинет</button></div>
+    </div>
+  </div>
+
+  <!-- ================= МОДАЛЬНОЕ ОКНО ================= -->
+  <div id="modal-overlay" class="modal-overlay" onclick="ui.closeModal(event)">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <span id="modal-title"></span>
+        <a href="#" class="modal-close" onclick="ui.closeModal(); return false;">&times;</a>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer" id="modal-footer"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
