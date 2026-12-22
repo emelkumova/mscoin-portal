@@ -44,15 +44,15 @@ function seedMockData() {
   ];
 
   const users = [
-    { id: 'u_admin', full_name: 'Администратор Системы', phone: '9000000001', password: 'admin123',   role: 'admin',    tt_id: null,  status: 'active', created_at: now.toISOString() },
-    { id: 'u_mgr1',  full_name: 'Иванова Мария Петровна', phone: '9000000002', password: 'manager123', role: 'manager',  tt_id: 'tt1', status: 'active', created_at: now.toISOString() },
-    { id: 'u_mgr2',  full_name: 'Сидоров Алексей Николаевич', phone: '9000000003', password: 'manager123', role: 'manager', tt_id: 'tt2', status: 'active', created_at: now.toISOString() },
-    { id: 'u_e1', full_name: 'Петров Иван Сергеевич',         phone: '9000000010', password: 'user123', role: 'employee', tt_id: 'tt1', status: 'active', created_at: now.toISOString() },
-    { id: 'u_e2', full_name: 'Смирнова Анна Олеговна',        phone: '9000000011', password: 'user123', role: 'employee', tt_id: 'tt1', status: 'active', created_at: now.toISOString() },
-    { id: 'u_e3', full_name: 'Кузнецов Дмитрий Андреевич',    phone: '9000000012', password: 'user123', role: 'employee', tt_id: 'tt2', status: 'active', created_at: now.toISOString() },
-    { id: 'u_e4', full_name: 'Фёдорова Ольга Викторовна',     phone: '9000000013', password: 'user123', role: 'employee', tt_id: 'tt2', status: 'active', created_at: now.toISOString() },
-    { id: 'u_e5', full_name: 'Морозов Павел Игоревич',        phone: '9000000014', password: 'user123', role: 'employee', tt_id: 'tt3', status: 'active', created_at: now.toISOString() },
-    { id: 'u_e6', full_name: 'Волкова Екатерина Максимовна',  phone: '9000000015', password: 'user123', role: 'employee', tt_id: 'tt3', status: 'active', created_at: now.toISOString() }
+    { id: 'u_admin', full_name: 'Администратор Системы', phone: '9000000001', password: '123',   role: 'admin',    tt_id: null,  status: 'active', created_at: now.toISOString() },
+    { id: 'u_mgr1',  full_name: 'Иванова Мария Петровна', phone: '9000000002', password: '123', role: 'manager',  tt_id: 'tt1', status: 'active', created_at: now.toISOString() },
+    { id: 'u_mgr2',  full_name: 'Сидоров Алексей Николаевич', phone: '9000000003', password: '123', role: 'manager', tt_id: 'tt2', status: 'active', created_at: now.toISOString() },
+    { id: 'u_e1', full_name: 'Петров Иван Сергеевич',         phone: '9000000010', password: '123', role: 'employee', tt_id: 'tt1', status: 'active', created_at: now.toISOString() },
+    { id: 'u_e2', full_name: 'Смирнова Анна Олеговна',        phone: '9000000011', password: '123', role: 'employee', tt_id: 'tt1', status: 'active', created_at: now.toISOString() },
+    { id: 'u_e3', full_name: 'Кузнецов Дмитрий Андреевич',    phone: '9000000012', password: '123', role: 'employee', tt_id: 'tt2', status: 'active', created_at: now.toISOString() },
+    { id: 'u_e4', full_name: 'Фёдорова Ольга Викторовна',     phone: '9000000013', password: '123', role: 'employee', tt_id: 'tt2', status: 'active', created_at: now.toISOString() },
+    { id: 'u_e5', full_name: 'Морозов Павел Игоревич',        phone: '9000000014', password: '123', role: 'employee', tt_id: 'tt3', status: 'active', created_at: now.toISOString() },
+    { id: 'u_e6', full_name: 'Волкова Екатерина Максимовна',  phone: '9000000015', password: '123', role: 'employee', tt_id: 'tt3', status: 'active', created_at: now.toISOString() }
   ];
 
   const transactions = [];
